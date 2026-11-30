@@ -38,8 +38,8 @@
     const vec3 L_TERRA  = vec3(0.784, 0.294, 0.157);
     const vec3 L_INK    = vec3(0.115, 0.105, 0.095);
 
-    // Dark palette: warm obsidian, deep slate, umber, ember ridge, bone contour
-    const vec3 D_INK    = vec3(0.067, 0.063, 0.059);
+    // Dark palette: true AMOLED black, deep slate, umber, ember ridge, bone contour
+    const vec3 D_INK    = vec3(0.0, 0.0, 0.0);
     const vec3 D_SLATE  = vec3(0.110, 0.125, 0.155);
     const vec3 D_UMBER  = vec3(0.280, 0.125, 0.085);
     const vec3 D_EMBER  = vec3(0.910, 0.510, 0.330);
@@ -142,9 +142,7 @@
 
   function currentThemeTarget() {
     const attr = document.documentElement.getAttribute("data-theme");
-    if (attr === "dark") return 1;
-    if (attr === "light") return 0;
-    return systemDark.matches ? 1 : 0;
+    return attr === "light" ? 0 : 1;
   }
 
   const state = {

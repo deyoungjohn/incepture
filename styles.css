@@ -8,13 +8,54 @@
 }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
 
-  /* Alabaster Light palette: warm architectural paper, deep charcoal ink, signal terracotta. */
+  /* AMOLED Jet-Black palette: true #000000 ground (pixels off), bone type, ember accent. */
+  --bg: #000000;
+  --surface: #0a0a0a;
+  --surface-elevated: #111111;
+  --header-bg: rgb(0 0 0 / 0.84);
+
+  --ink: #f4f0ea;
+  --ink-secondary: #a8a096;
+  --ink-muted: #787169;
+
+  --accent: #ef8a5b;
+  --accent-soft: rgb(239 138 91 / 0.16);
+  --accent-hover: #f59f76;
+
+  --line: rgb(255 255 255 / 0.11);
+  --line-strong: rgb(255 255 255 / 0.24);
+
+  --btn-bg: #f4f0ea;
+  --btn-ink: #000000;
+  --btn-bg-hover: #ffffff;
+
+  --plate-shadow:
+    0 1px 2px rgb(0 0 0 / 0.5),
+    0 24px 48px -20px rgb(0 0 0 / 0.85);
+  --plate-fallback:
+    radial-gradient(110% 90% at 82% 16%, rgb(186 76 40 / 0.45) 0%, rgb(72 32 22 / 0.26) 44%, transparent 74%),
+    radial-gradient(90% 80% at 15% 88%, rgb(26 36 52 / 0.45) 0%, transparent 65%),
+    #000000;
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Menlo", monospace;
+
+  --container-max: 74rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
   --bg: #f5f2eb;
   --surface: #ece7dc;
   --surface-elevated: #faf8f3;
-  --header-bg: rgb(245 242 235 / 0.82);
+  --header-bg: rgb(245 242 235 / 0.84);
 
   --ink: #161513;
   --ink-secondary: #58524b;
@@ -38,81 +79,6 @@
     radial-gradient(110% 90% at 78% 18%, rgb(200 75 40 / 0.28) 0%, rgb(172 126 96 / 0.14) 45%, transparent 74%),
     radial-gradient(90% 80% at 15% 88%, rgb(22 21 19 / 0.08) 0%, transparent 65%),
     #e9e3d7;
-
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Mono", "Menlo", monospace;
-
-  --container-max: 74rem;
-  --gutter: clamp(1.25rem, 4vw, 3rem);
-  --radius-sm: 0.5rem;
-  --radius-md: 0.875rem;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-:root[data-theme="dark"] {
-  color-scheme: dark;
-
-  --bg: #11100f;
-  --surface: #1a1816;
-  --surface-elevated: #201d1b;
-  --header-bg: rgb(17 16 15 / 0.82);
-
-  --ink: #f3eee7;
-  --ink-secondary: #aba297;
-  --ink-muted: #7d756c;
-
-  --accent: #ef8a5b;
-  --accent-soft: rgb(239 138 91 / 0.15);
-  --accent-hover: #f59f76;
-
-  --line: rgb(243 238 231 / 0.11);
-  --line-strong: rgb(243 238 231 / 0.24);
-
-  --btn-bg: #f3eee7;
-  --btn-ink: #11100f;
-  --btn-bg-hover: #ffffff;
-
-  --plate-shadow:
-    0 1px 2px rgb(0 0 0 / 0.35),
-    0 24px 48px -20px rgb(0 0 0 / 0.65);
-  --plate-fallback:
-    radial-gradient(110% 90% at 82% 16%, rgb(186 76 40 / 0.45) 0%, rgb(72 32 22 / 0.26) 44%, transparent 74%),
-    radial-gradient(90% 80% at 15% 88%, rgb(26 36 52 / 0.55) 0%, transparent 65%),
-    #161412;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    color-scheme: dark;
-
-    --bg: #11100f;
-    --surface: #1a1816;
-    --surface-elevated: #201d1b;
-    --header-bg: rgb(17 16 15 / 0.82);
-
-    --ink: #f3eee7;
-    --ink-secondary: #aba297;
-    --ink-muted: #7d756c;
-
-    --accent: #ef8a5b;
-    --accent-soft: rgb(239 138 91 / 0.15);
-    --accent-hover: #f59f76;
-
-    --line: rgb(243 238 231 / 0.11);
-    --line-strong: rgb(243 238 231 / 0.24);
-
-    --btn-bg: #f3eee7;
-    --btn-ink: #11100f;
-    --btn-bg-hover: #ffffff;
-
-    --plate-shadow:
-      0 1px 2px rgb(0 0 0 / 0.35),
-      0 24px 48px -20px rgb(0 0 0 / 0.65);
-    --plate-fallback:
-      radial-gradient(110% 90% at 82% 16%, rgb(186 76 40 / 0.45) 0%, rgb(72 32 22 / 0.26) 44%, transparent 74%),
-      radial-gradient(90% 80% at 15% 88%, rgb(26 36 52 / 0.55) 0%, transparent 65%),
-      #161412;
-  }
 }
 
 *,
@@ -320,29 +286,19 @@ a {
 }
 
 .icon-sun {
-  display: none;
+  display: block;
 }
 
 .icon-moon {
-  display: block;
-}
-
-:root[data-theme="dark"] .icon-sun {
-  display: block;
-}
-
-:root[data-theme="dark"] .icon-moon {
   display: none;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .icon-sun {
-    display: block;
-  }
+:root[data-theme="light"] .icon-sun {
+  display: none;
+}
 
-  :root:not([data-theme="light"]) .icon-moon {
-    display: none;
-  }
+:root[data-theme="light"] .icon-moon {
+  display: block;
 }
 
 .btn-github {

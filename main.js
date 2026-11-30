@@ -21,8 +21,7 @@
 
   function resolveTheme() {
     const stored = getStoredTheme();
-    if (stored) return stored;
-    return systemDark.matches ? "dark" : "light";
+    return stored || "dark";
   }
 
   function applyTheme(theme, persist) {
